@@ -1,0 +1,595 @@
+:root {
+    --pink-bg-top: #fff5f8;
+    --pink-bg-bottom: #ffdce8;
+    --rose-dark: #4a1c30;
+    --rose-muted: #7d475e;
+    --accent-coral: #e85a4f;
+    --accent-pink: #ff5c8a;
+    --card-surface: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    background-color: #1c2438;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Teks Vertikal di Margin Kiri (Gaya Video) */
+.vertical-badge {
+    position: fixed;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: left center;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.55);
+    z-index: 40;
+    pointer-events: none;
+}
+
+body.pink-mode .vertical-badge {
+    color: rgba(74, 28, 48, 0.38);
+}
+
+/* --- LAYAR 1: HERO SECTION ALA VIDEO --- */
+.hero-section {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.navbar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    color: #fff;
+}
+
+.brand-logo {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+}
+
+.music-pill {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+.nav-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.hero-artwork {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(17, 25, 40, 0.35) 0%,
+        rgba(17, 25, 40, 0.15) 45%,
+        rgba(17, 25, 40, 0.88) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    padding-bottom: 56px;
+    color: #ffffff;
+}
+
+.chapter-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #ffd166;
+    margin-bottom: 8px;
+}
+
+.hero-title {
+    font-size: clamp(3.3rem, 13vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.asterisk {
+    font-size: 0.38em;
+    margin-left: 4px;
+    margin-top: 4px;
+    color: #ff85a2;
+}
+
+.hero-subtitle {
+    max-width: 420px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 28px;
+}
+
+/* Tombol Tengah Editorial */
+.center-action {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.btn-editorial {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    color: #1c2438;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-editorial:active {
+    transform: scale(0.95);
+}
+
+/* --- TRANSISI TUMPUKAN AWAN --- */
+#cloud-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    width: 88vw;
+    max-width: 460px;
+    mix-blend-mode: multiply;
+    transition: transform 1.25s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.left-cloud { left: -98vw; }
+.right-cloud { right: -98vw; }
+
+.c1 { top: -5%; }
+.c2 { top: 30%; width: 98vw; }
+.c3 { bottom: -5%; }
+
+.c4 { top: 5%; }
+.c5 { top: 40%; width: 98vw; }
+.c6 { bottom: 0%; }
+
+#cloud-container.cover .left-cloud {
+    transform: translateX(88vw);
+}
+#cloud-container.cover .right-cloud {
+    transform: translateX(-88vw);
+}
+
+/* --- LAYAR 2: PINKY BERSIH + GAYA EDITORIAL --- */
+.second-world {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(180deg, var(--pink-bg-top) 0%, var(--pink-bg-bottom) 100%);
+    color: var(--rose-dark);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 5;
+}
+
+.second-world.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hiasan Lucu Mengambang */
+.decorations span {
+    position: fixed;
+    font-size: 1.5rem;
+    animation: float 3.2s ease-in-out infinite;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 1;
+}
+.d1 { top: 8%; left: 10%; animation-delay: 0s; }
+.d2 { top: 14%; right: 12%; animation-delay: 0.6s; }
+.d3 { top: 48%; left: 6%; animation-delay: 1.1s; }
+.d4 { bottom: 18%; right: 10%; animation-delay: 1.5s; }
+.d5 { bottom: 12%; left: 14%; animation-delay: 0.8s; }
+.d6 { top: 22%; left: 50%; animation-delay: 1.3s; }
+
+/* Area Panggung Kue & Balon */
+.cake-stage-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    z-index: 2;
+}
+
+.stage-header {
+    position: absolute;
+    top: 28px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stage-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-pink);
+    white-space: nowrap;
+}
+
+.stage-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(74, 28, 48, 0.15);
+}
+
+.celebration-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 520px;
+}
+
+.balloon {
+    width: 24vw;
+    max-width: 115px;
+    mix-blend-mode: multiply;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.left-balloon {
+    transform: rotate(-8deg);
+    margin-right: -12px;
+}
+
+.right-balloon {
+    transform: rotate(8deg) scaleX(-1);
+    margin-left: -12px;
+    animation-delay: 1s;
+}
+
+.cake-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#cake-svg {
+    width: 52vw;
+    max-width: 235px;
+    height: auto;
+    filter: drop-shadow(0 14px 20px rgba(214, 51, 108, 0.18));
+}
+
+/* Api Lilin Berkedip */
+.candle-flame {
+    transform-origin: 110px 44px;
+    animation: flicker 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.08) rotate(2deg); }
+    100% { transform: scale(0.95) rotate(-2deg); }
+}
+
+/* Animasi Kue Bergoyang 1x per Ketuk */
+@keyframes wobble {
+    0% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-10deg) scale(1.06); }
+    40% { transform: rotate(10deg) scale(1.06); }
+    60% { transform: rotate(-6deg) scale(1.03); }
+    80% { transform: rotate(6deg) scale(1.03); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+.wobble-anim {
+    animation: wobble 0.45s ease-in-out;
+}
+
+/* Animasi Kue Meledak */
+@keyframes explodeCake {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.45); opacity: 0.9; filter: brightness(1.3); }
+    100% { transform: scale(2.3); opacity: 0; }
+}
+
+.explode-anim {
+    animation: explodeCake 0.5s forwards ease-out;
+}
+
+/* Teks "diketuk yaa maniss" */
+#instruction-text {
+    margin-top: 24px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--rose-dark);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 92, 138, 0.25);
+    padding: 10px 26px;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(214, 51, 108, 0.1);
+    animation: pulse 1.6s infinite;
+}
+
+/* Ucapan Selamat Ulang Tahun ke-17 */
+#birthday-message {
+    position: absolute;
+    text-align: center;
+    max-width: 440px;
+    padding: 0 24px;
+    z-index: 20;
+    animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+#birthday-message.hidden {
+    display: none;
+}
+
+.msg-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--accent-pink);
+    margin-bottom: 10px;
+}
+
+#birthday-message h2 {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--rose-dark);
+    margin-bottom: 14px;
+}
+
+#birthday-message p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--rose-muted);
+    background: rgba(255, 255, 255, 0.88);
+    padding: 18px 22px;
+    border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(74, 28, 48, 0.08);
+    margin-bottom: 18px;
+}
+
+.scroll-cue {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-pink);
+    animation: float 2s infinite;
+}
+
+/* --- SECTION EDITORIAL KARTU BERTINGKAT (ALA VIDEO) --- */
+.editorial-section {
+    padding: 40px 0 100px;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden-section {
+    display: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.header-left h2 {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 14px;
+}
+
+.section-desc {
+    max-width: 480px;
+    font-size: 0.86rem;
+    color: var(--rose-muted);
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 180px;
+}
+
+.section-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.tag-num {
+    color: var(--accent-pink);
+}
+
+.tag-line {
+    width: 100%;
+    height: 1px;
+    background: rgba(74, 28, 48, 0.16);
+}
+
+/* Grid Kartu Bertingkat (Staggered Cards seperti di Video) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.wish-card {
+    background: var(--card-surface);
+    border-radius: 4px;
+    padding: 32px 26px;
+    box-shadow: 0 18px 40px rgba(74, 28, 48, 0.08);
+    border: 1px solid rgba(255, 92, 138, 0.15);
+    transition: transform 0.35s ease;
+}
+
+.card-1 { margin-top: 0; }
+.card-2 { margin-top: 40px; }
+.card-3 { margin-top: 80px; }
+
+.card-number {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: rgba(255, 92, 138, 0.35);
+    margin-bottom: 24px;
+}
+
+.card-body h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--rose-muted);
+    margin-bottom: 22px;
+}
+
+.card-pill {
+    display: inline-block;
+    background: var(--accent-coral);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 3px;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Partikel Ledakan */
+.confetti {
+    position: fixed;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 45;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsif untuk Layar Android (Mobile) */
+@media (max-width: 768px) {
+    .vertical-badge { display: none; }
+    .section-header { flex-direction: column; }
+    .header-right { align-items: flex-start; width: 100%; }
+    .cards-grid { grid-template-columns: 1fr; gap: 18px; }
+    .card-1, .card-2, .card-3 { margin-top: 0; }
+}

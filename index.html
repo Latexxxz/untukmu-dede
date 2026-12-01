@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sweet Seventeen — Special Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Audio Latar -->
+    <audio id="bg-music" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Dekorasi Teks Vertikal Kiri (Gaya Video) -->
+    <div class="vertical-badge">01 — SWEET SEVENTEEN EDITION</div>
+
+    <!-- LAYAR 1: HERO SECTION (Gaya Editorial KRAI* dengan background.jpg) -->
+    <section id="screen-1" class="hero-section">
+        <!-- Sticky Minimal Navbar -->
+        <header class="navbar">
+            <span class="brand-logo">Sweet 17</span>
+            <span class="music-pill" id="music-hint">🎵 Ketuk layar untuk musik</span>
+            <span class="nav-tag">Special Day</span>
+        </header>
+
+        <!-- Background Utama + Vignette Elegan -->
+        <div class="hero-artwork">
+            <img src="background.png" alt="Background" class="hero-bg-img">
+            <div class="hero-vignette"></div>
+        </div>
+
+        <!-- Konten Utama Hero -->
+        <div class="container hero-content">
+            <div class="hero-title-group">
+                <span class="chapter-tag">CHAPTER 17 / SPECIAL</span>
+                <h1 class="hero-title">BIRTHDAY<span class="asterisk">*</span></h1>
+                <p class="hero-subtitle">
+                    Hari ini lembaran baru dimulai. Sebuah kejutan kecil yang dirangkai khusus untuk merayakan langkah pertamamu di usia 17 tahun.
+                </p>
+                <!-- Tombol Tengah untuk Memicu Transisi Awan -->
+                <div class="center-action">
+                    <button id="start-btn" class="btn-editorial">
+                        <span>Buka Kejutan</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSISI: Tumpukan Awan dari Kanan & Kiri -->
+    <div id="cloud-container">
+        <img src="awan.png" class="cloud left-cloud c2" alt="awan">
+        <img src="awan.png" class="cloud left-cloud c1" alt="awan">
+        <img src="awan.png" class="cloud left-cloud c3" alt="awan">
+        <img src="awan.png" class="cloud right-cloud c4" alt="awan">
+        <img src="awan.png" class="cloud right-cloud c5" alt="awan">
+        <img src="awan.png" class="cloud right-cloud c6" alt="awan">
+    </div>
+
+    <!-- LAYAR 2: PINKY CLEAN + GAYA EDITORIAL VIDEO -->
+    <main id="screen-2" class="second-world">
+        <!-- Hiasan Lucu Mengambang Halus -->
+        <div class="decorations">
+            <span class="deco d1">🌸</span>
+            <span class="deco d2">✨</span>
+            <span class="deco d3">🎀</span>
+            <span class="deco d4">💖</span>
+            <span class="deco d5">🍓</span>
+            <span class="deco d6">⭐</span>
+        </div>
+
+        <!-- Bagian Atas Layar 2: Kue Interaktif + Balon Kiri Kanan -->
+        <section class="cake-stage-section" id="cake-tap-area">
+            <div class="stage-header">
+                <span class="stage-num">01 / MAKE A WISH</span>
+                <div class="stage-line"></div>
+            </div>
+
+            <div class="celebration-stage">
+                <img src="balon.png" class="balloon left-balloon" alt="Balon Kiri">
+
+                <div class="cake-wrapper" id="cake-wrapper">
+                    <!-- Ilustrasi Kue Ulang Tahun SVG -->
+                    <svg id="cake-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="110" cy="188" rx="88" ry="16" fill="#ffffff" stroke="#f3c6d3" stroke-width="3"/>
+                        <ellipse cx="110" cy="185" rx="75" ry="11" fill="#ffe6ee"/>
+                        <rect x="42" y="132" width="136" height="50" rx="14" fill="#ffb3c6"/>
+                        <rect x="42" y="152" width="136" height="10" fill="#fff5f8"/>
+                        <rect x="58" y="88" width="104" height="48" rx="12" fill="#ffc8dd"/>
+                        <path d="M58 98 Q58 88 70 88 L150 88 Q162 88 162 98 L162 108 Q154 118 146 108 Q138 122 130 108 Q120 118 110 108 Q100 122 90 108 Q82 118 74 108 Q64 118 58 108 Z" fill="#ffffff"/>
+                        <rect x="76" y="94" width="7" height="3" rx="1.5" transform="rotate(25 76 94)" fill="#ff4d6d"/>
+                        <rect x="105" y="92" width="7" height="3" rx="1.5" transform="rotate(-15 105 92)" fill="#ffbe0b"/>
+                        <rect x="135" y="95" width="7" height="3" rx="1.5" transform="rotate(40 135 95)" fill="#4cc9f0"/>
+                        <rect x="92" y="101" width="7" height="3" rx="1.5" transform="rotate(-30 92 101)" fill="#8338ec"/>
+                        <rect x="122" y="100" width="7" height="3" rx="1.5" transform="rotate(15 122 100)" fill="#ff758f"/>
+                        <path d="M82 88 C74 88 73 74 82 72 C91 74 90 88 82 88 Z" fill="#ff4d6d"/>
+                        <path d="M77 73 L82 76 L87 73 L82 69 Z" fill="#52b788"/>
+                        <path d="M138 88 C130 88 129 74 138 72 C147 74 146 88 138 88 Z" fill="#ff4d6d"/>
+                        <path d="M133 73 L138 76 L143 73 L138 69 Z" fill="#52b788"/>
+                        <circle cx="94" cy="122" r="3.5" fill="#592e3e"/>
+                        <circle cx="126" cy="122" r="3.5" fill="#592e3e"/>
+                        <ellipse cx="86" cy="126" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+                        <ellipse cx="134" cy="126" rx="5" ry="3" fill="#ff8fa3" opacity="0.7"/>
+                        <path d="M106 123 Q110 128 114 123" stroke="#592e3e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <rect x="105" y="50" width="10" height="38" rx="4" fill="#fff0f3" stroke="#ff8fa3" stroke-width="1.5"/>
+                        <line x1="105" y1="60" x2="115" y2="55" stroke="#ff758f" stroke-width="3"/>
+                        <line x1="105" y1="70" x2="115" y2="65" stroke="#ff758f" stroke-width="3"/>
+                        <line x1="105" y1="80" x2="115" y2="75" stroke="#ff758f" stroke-width="3"/>
+                        <line x1="110" y1="45" x2="110" y2="50" stroke="#592e3e" stroke-width="2"/>
+                        <g class="candle-flame">
+                            <path d="M110 22 C102 34 103 44 110 45 C117 44 118 34 110 22 Z" fill="#ffbe0b"/>
+                            <path d="M110 30 C106 37 107 43 110 44 C113 43 114 37 110 30 Z" fill="#ffffff"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <img src="balon.png" class="balloon right-balloon" alt="Balon Kanan">
+            </div>
+
+            <!-- Teks Petunjuk -->
+            <p id="instruction-text">diketuk yaa maniss</p>
+
+            <!-- Pesan Utama Setelah Kue Meledak (5x ketuk) -->
+            <div id="birthday-message" class="hidden">
+                <span class="msg-badge">17TH MILESTONE</span>
+                <h2>Selamat Ulang Tahun<br>yang ke-17! 🎉</h2>
+                <p>
+                    Selamat memasuki bab baru yang penuh cerita indah. Semoga setiap langkahmu selalu dipenuhi kebahagiaan, kesehatan, dan semua impian terbaikmu terwujud.
+                </p>
+                <span class="scroll-cue">Gulir ke bawah untuk melihat harapan & kenangan ↓</span>
+            </div>
+        </section>
+
+        <!-- Bagian Bawah Layar 2: Kartu Bertingkat ala Video (Muncul setelah kue meledak) -->
+        <section id="editorial-cards" class="editorial-section hidden-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="header-left">
+                        <h2>Three Wishes<br>for Your 17th</h2>
+                        <p class="section-desc">
+                            Tujuh belas tahun bukan sekadar angka, melainkan awal dari petualangan yang lebih luas dan berwarna.
+                        </p>
+                    </div>
+                    <div class="header-right">
+                        <span class="section-tag"><span class="tag-num">02</span> / Birthday Wishes</span>
+                        <div class="tag-line"></div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <!-- Card 01 -->
+                    <article class="wish-card card-1 reveal" data-delay="0">
+                        <span class="card-number">01</span>
+                        <div class="card-body">
+                            <h3>Happiness</h3>
+                            <p>Semoga harimu selalu dipenuhi tawa kecil, ketenangan hati, dan orang-orang tulus yang menyayangimu.</p>
+                            <span class="card-pill">Always Smile ✨</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 02 (Bertingkat turun seperti video) -->
+                    <article class="wish-card card-2 reveal" data-delay="150">
+                        <span class="card-number">02</span>
+                        <div class="card-body">
+                            <h3>Dreams</h3>
+                            <p>Semoga setiap cita-cita yang kamu tulis diam-diam perlahan menemukan jalannya menjadi nyata tahun ini.</p>
+                            <span class="card-pill">Keep Shining 🌟</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 03 (Bertingkat turun seperti video) -->
+                    <article class="wish-card card-3 reveal" data-delay="300">
+                        <span class="card-number">03</span>
+                        <div class="card-body">
+                            <h3>Memories</h3>
+                            <p>Nikmati setiap momen masa muda ini dengan penuh keberanian, rasa syukur, dan cerita tak terlupakan.</p>
+                            <span class="card-pill">Sweet 17 💖</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
